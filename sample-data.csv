@@ -1,0 +1,7 @@
+Actual,DecisionTree,RandomForest,NaiveBayes
+Class A,Class A,Class A,Class A
+Class B,Class B,Class A,Class B
+Class C,Class B,Class C,Class C
+Class A,Class A,Class A,Class B
+Class B,Class C,Class B,Class B
+Class C,Class C,Class C,Class A

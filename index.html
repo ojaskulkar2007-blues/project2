@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="A local, educational tool for evaluating classification predictions from a CSV file.">
+  <title>Prediction Model Evaluator | Student Project</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Prediction Model Evaluator home">
+      <span class="brand-mark" aria-hidden="true">+</span>
+      <span>Student research project</span>
+    </a>
+    <span class="privacy-badge"><span aria-hidden="true"></span> Files stay on this device</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">MACHINE LEARNING · MODEL EVALUATION</p>
+        <h1 id="page-title">AI-Based Disease Prediction System <span>Using Machine Learning</span></h1>
+        <p class="hero-description">Compare predictions from three classification models against your held-out test labels. No model training, medical diagnosis, or file uploads to a server.</p>
+      </div>
+      <div class="hero-graphic" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="graphic-core">AI</div>
+        <span class="node node-one">DT</span>
+        <span class="node node-two">RF</span>
+        <span class="node node-three">NB</span>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Evaluate model predictions">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR TEST DATA</p>
+          <h2>Evaluate predictions</h2>
+        </div>
+        <span class="step-label"><span>01</span> Upload a CSV</span>
+      </div>
+
+      <div class="upload-card">
+        <div class="upload-instructions">
+          <span class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <h3>Choose your prediction file</h3>
+            <p>CSV format · processed locally in your browser</p>
+          </div>
+        </div>
+        <label class="file-picker" for="csv-file">
+          <span>Choose CSV file</span>
+          <input id="csv-file" type="file" accept=".csv,text/csv" aria-describedby="file-guidance">
+        </label>
+        <p id="file-guidance" class="file-guidance">Required columns: <code>Actual</code>, <code>DecisionTree</code>, <code>RandomForest</code>, <code>NaiveBayes</code></p>
+        <div class="sample-link">
+          <a href="sample-data.csv" download="synthetic-sample-data.csv">Download synthetic sample CSV</a>
+          <span>Demonstration only — not real project results</span>
+        </div>
+        <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="results-section" class="results-section" aria-labelledby="results-title" hidden>
+      <div class="section-heading results-heading">
+        <div>
+          <p class="eyebrow">EVALUATION SUMMARY</p>
+          <h2 id="results-title">Results from your uploaded data</h2>
+        </div>
+        <button id="clear-button" class="button button-secondary" type="button">Clear data</button>
+      </div>
+
+      <div class="dataset-summary" aria-live="polite">
+        <div class="summary-item"><span class="summary-label">Test examples</span><strong id="example-count">—</strong></div>
+        <div class="summary-item classes-summary"><span class="summary-label">Classes found</span><strong id="class-list">—</strong></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="results-table">
+          <caption>Performance metrics for each model, calculated from the same uploaded test examples.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Algorithm</th>
+              <th scope="col">Accuracy</th>
+              <th scope="col">Precision</th>
+              <th scope="col">Recall</th>
+              <th scope="col">F1-score</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+      <div class="metric-note">
+        <span class="note-icon" aria-hidden="true">i</span>
+        <p><strong>Macro average</strong> calculates each metric for every class, then gives each class equal weight regardless of how many examples it has. When a class has no predicted examples, its precision is set to 0 for this calculation.</p>
+      </div>
+
+      <div class="confusion-heading">
+        <div>
+          <p class="eyebrow">PER-CLASS BREAKDOWN</p>
+          <h2>Confusion matrices</h2>
+          <p>Rows show actual labels; columns show predicted labels. Counts are numbers of test examples.</p>
+        </div>
+      </div>
+      <div id="matrices" class="matrices-grid"></div>
+      <button id="download-button" class="button button-primary download-button" type="button">Download results CSV</button>
+    </section>
+
+    <section class="how-to" aria-labelledby="how-to-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A QUICK GUIDE</p>
+          <h2 id="how-to-title">How to use</h2>
+        </div>
+      </div>
+      <ol class="steps-list">
+        <li><span>1</span><p>Export predictions for the held-out test set.</p></li>
+        <li><span>2</span><p>Put the true labels in <code>Actual</code> and each model’s predictions in its corresponding column.</p></li>
+        <li><span>3</span><p>Upload the CSV using the file picker above.</p></li>
+        <li><span>4</span><p>Review the metrics and confusion matrices, or download the calculated results.</p></li>
+      </ol>
+    </section>
+
+    <aside class="disclaimer">
+      <span class="disclaimer-mark" aria-hidden="true">!</span>
+      <div>
+        <h2>Educational prototype only</h2>
+        <p>These metrics describe performance on the uploaded test data. They do not establish clinical effectiveness or provide a medical diagnosis.</p>
+        <p>Results depend on the quality and size of the test dataset. This tool evaluates predictions generated elsewhere; it does not train models or validate medical safety.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <span>Student project · Classification model evaluation</span>
+    <span>Local processing · No data stored after you leave</span>
+  </footer>
+</body>
+</html>
